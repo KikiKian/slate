@@ -46,7 +46,7 @@ int main() {
   if (test_case == 1) {
     printf("Test failed.");
 
-    return 0;
+    return 1;
   }
 
   printf("All tests passed.");
