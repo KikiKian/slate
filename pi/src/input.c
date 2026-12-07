@@ -8,11 +8,10 @@
 #define CHIP_NAME "gpiochip0"
 #define BUTTON_PIN 17
 
-int button(void) {
-    int val, last_val = 1;
-    bool is_recording = false; 
+typedef enum { BTN_NONE, BTN_PRESSED, BTN_RELEASED } button_event;
+
+int button_init(void) {
     struct gpiod_chip *chip;
-    struct gpiod_line *line;
 
     chip = gpiod_chip_open_by_name(CHIP_NAME);
     if (!chip) {
@@ -20,13 +19,18 @@ int button(void) {
         return 1;
     }
 
+    return 0;
+}
+
+button_event button_poll(void) {
+    int val, last_val = 1;
     line = gpiod_chip_get_line(chip, BUTTON_PIN);
     if (!line) {
         perror("Could not fetch line");
         gpiod_chip_close(chip);
         return 1;
     }
-  
+
     if (gpiod_line_request_input_flags(line, "button_reader",
             GPIOD_LINE_REQUEST_FLAG_BIAS_PULL_UP) < 0) {
         perror("Failed to request line as input");
@@ -47,11 +51,11 @@ int button(void) {
             if (val == 0 && !is_recording) {
                 printf("Button pressed!\n");
                 is_recording = true;
-                toggle_record("output.wav");
+                start_record("output.wav");
             } else if (val == 1 && is_recording) {
                 printf("Button released!\n");
                 is_recording = false;
-                toggle_record("output.wav");
+                stop_record("output.wav");
             }
             last_val = val;
             usleep(50000);
@@ -60,6 +64,10 @@ int button(void) {
         usleep(10000);
     }
 
+    return 0;
+}
+
+int button_close(void) {
     gpiod_line_release(line);
     gpiod_chip_close(chip);
     return 0;

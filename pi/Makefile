@@ -2,32 +2,41 @@ CC = gcc
 CFLAGS = -Wall -Wextra -g -Iinclude
 LDLIBS = -lgpiod
 
-TARGET = pi
-SRCS = main.c input.c record.c
-OBJS = $(SRCS:.c=.o)
+BUILD = build
 
-TEST_TARGET = run_tests
-TEST_SRCS = tests/test.c
-TEST_OBJS = $(TEST_SRCS:.c=.o)
+TARGET = $(BUILD)/pi
+SRCS = $(wildcard src/*.c)
+OBJS = $(SRCS:src/%.c=$(BUILD)/%.o)
+
+TEST_SRCS = $(wildcard tests/test_*.c)
+TEST_BINS = $(TEST_SRCS:tests/%.c=$(BUILD)/%)
 
 all: $(TARGET)
 
-$(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS) $(LDLIBS)
+$(TARGET): $(OBJS) | $(BUILD)
+	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LDLIBS)
 
-%.o: %.c
+$(BUILD)/%.o: src/%.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD)/test_%: tests/test_%.c | $(BUILD)
+	$(CC) $(CFLAGS) -o $@ $<
+
+$(BUILD):
+	mkdir -p $(BUILD)
 
 run: $(TARGET)
 	./$(TARGET)
 
-test: $(TEST_TARGET)
-	./$(TEST_TARGET)
+test: $(TEST_BINS)
+	@for t in $(TEST_BINS); do ./$$t || exit 1; done
 
-$(TEST_TARGET): $(TEST_OBJS)
-	$(CC) $(CFLAGS) -o $(TEST_TARGET) $(TEST_OBJS)
+# Stage untracked files under pi/ (respects .gitignore)
+add:
+	git ls-files -z --others --exclude-standard . | xargs -0 -r git add --
+	git status --short .
 
 clean:
-	rm -f $(OBJS) $(TEST_OBJS) $(TARGET) $(TEST_TARGET)
+	rm -rf $(BUILD)
 
-.PHONY: all run test clean
+.PHONY: all run test add clean
