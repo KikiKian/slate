@@ -1,3 +1,5 @@
-int main() {
-  return 0;
+#include "input.h"
+
+int main(void) {
+  button();
 }

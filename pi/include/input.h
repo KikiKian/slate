@@ -1,3 +1,3 @@
 #pragma once
 
-int input(void) {};
+int button(void);

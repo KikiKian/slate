@@ -8,7 +8,7 @@ int test_arecord() {
     char buffer[256]; //storage for each line of output
 
     //Added "2>&1" so error messages (stderr) are also captured by popen
-    FILE *fp = popen("arecord -L 2>&1", "r");
+    FILE *fp = popen("arecord -l 2>&1", "r");
     if (fp == NULL) {
         perror("popen failed");
         return 1;

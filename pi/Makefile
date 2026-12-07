@@ -1,8 +1,9 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -g
+CFLAGS = -Wall -Wextra -g -Iinclude
+LDLIBS = -lgpiod
 
 TARGET = pi
-SRCS = main.c
+SRCS = main.c input.c
 OBJS = $(SRCS:.c=.o)
 
 TEST_TARGET = run_tests
@@ -12,7 +13,7 @@ TEST_OBJS = $(TEST_SRCS:.c=.o)
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS) $(LDLIBS)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@

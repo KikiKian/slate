@@ -3,16 +3,12 @@
 #include <unistd.h>
 #include <stdbool.h>
 
+#include "record.h"
+
 #define CHIP_NAME "gpiochip0"
 #define BUTTON_PIN 17
 
-void start_record(void) {
-}
-
-void end_record(void) {
-}
-
-int input(void) {
+int button(void) {
     int val, last_val = 1;
     bool is_recording = false; 
     struct gpiod_chip *chip;
@@ -51,11 +47,11 @@ int input(void) {
             if (val == 0 && !is_recording) {
                 printf("Button pressed!\n");
                 is_recording = true;
-                start_record();
+                toggle_record("output.wav");
             } else if (val == 1 && is_recording) {
                 printf("Button released!\n");
                 is_recording = false;
-                end_record();
+                toggle_record();
             }
             last_val = val;
             usleep(50000);
@@ -67,9 +63,5 @@ int input(void) {
     gpiod_line_release(line);
     gpiod_chip_close(chip);
     return 0;
-}
-
-int main(void) {
-    return input();
 }
 
