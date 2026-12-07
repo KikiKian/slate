@@ -3,7 +3,7 @@
 #include <string.h>
 #include <stdbool.h>
 
-int test() {
+int test_arecord() {
     char *fail = "no soundcards found";
     char buffer[256]; //storage for each line of output
 
@@ -41,14 +41,13 @@ int test() {
 }
 
 int main() {
-  int test_case = test();
+  int test_case = test_arecord();
   
   if (test_case == 1) {
-    printf("Test failed.");
-
+    printf("Test failed.\n");
     return 1;
   }
 
-  printf("All tests passed.");
+  printf("All tests passed.\n");
   return 0;
 }
