@@ -3,7 +3,7 @@ CFLAGS = -Wall -Wextra -g -Iinclude
 LDLIBS = -lgpiod
 
 TARGET = pi
-SRCS = main.c input.c
+SRCS = main.c input.c record.c
 OBJS = $(SRCS:.c=.o)
 
 TEST_TARGET = run_tests

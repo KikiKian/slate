@@ -51,7 +51,7 @@ int button(void) {
             } else if (val == 1 && is_recording) {
                 printf("Button released!\n");
                 is_recording = false;
-                toggle_record();
+                toggle_record("output.wav");
             }
             last_val = val;
             usleep(50000);

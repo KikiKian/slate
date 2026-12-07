@@ -43,14 +43,3 @@ int stop_record() {
   return 0;
 }
 
-int main() {
-  int test_case = test_arecord();
-  
-  if (test_case == 1) {
-    printf("Test failed.\n");
-    return 1;
-  }
-
-  printf("All tests passed.\n");
-  return 0;
-}
