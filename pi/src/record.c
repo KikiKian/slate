@@ -3,8 +3,8 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/wait.h>
-
-#include "record.h"
+#include "stdbool.h"
+#include "include/record.h"
 
 static pid_t rec_pid = -1;
 
