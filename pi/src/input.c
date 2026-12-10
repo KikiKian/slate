@@ -8,11 +8,15 @@
 #define CHIP_NAME "gpiochip0"
 #define BUTTON_PIN 17
 
+static struct gpiod_chip *chip = NULL;
+
 typedef enum { BTN_NONE, BTN_PRESSED, BTN_RELEASED } button_event;
 
 int button_init(void) {
-    struct gpiod_chip *chip;
-
+    if (chip != NULL) {
+        return 0; // Already opened
+    }
+    
     chip = gpiod_chip_open_by_name(CHIP_NAME);
     if (!chip) {
         perror("Failed to open gpiochip0");

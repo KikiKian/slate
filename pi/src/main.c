@@ -1,5 +1,6 @@
-#include "input.h"
+// TODO: move include
+#include "include/input.h"
 
 int main(void) {
-  button();
+  return 0;
 }
