@@ -31,3 +31,9 @@ async fn fetch_audio(body: Bytes) -> &'static str {
 
     return "WAV Saved!";
 }
+
+//outputs mutable string ( -> String)
+async fn whisper() -> String {
+    let temp = String::new();
+    return temp;
+}
