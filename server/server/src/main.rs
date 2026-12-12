@@ -1,3 +1,5 @@
+use axum::{Router, routing::get};
+
 #[tokio::main]
 async fn main() {
     // create axum router
@@ -10,6 +12,6 @@ async fn main() {
     // axum serve to launch web server
     axum::serve(listener, router1).await.unwrap()
 }
-async fn audio_get() {
-    println!("hello world!");
+async fn audio_get() -> &'static str {
+    "hello - slate"
 }
