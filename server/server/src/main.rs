@@ -5,7 +5,11 @@ async fn main() {
 
     // define the ip  on the port listener (tcp)
     let address = "0.0.0.0:3000";
+    let listener = tokio::net::TcpListener::bind(address).await.unwrap();
+
+    // axum serve to launch web server
+    axum::serve(listener, router1).await.unwrap()
 }
-async fn wav_get() {
+async fn audio_get() {
     println!("hello world!");
 }
