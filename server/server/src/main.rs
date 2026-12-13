@@ -1,6 +1,8 @@
 use axum::{Router, body::Bytes, extract::DefaultBodyLimit, routing::get};
 use tokio::fs;
 
+pub mod whisper;
+
 #[tokio::main]
 async fn main() {
     // create axum router
