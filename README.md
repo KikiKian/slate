@@ -1,2 +1,138 @@
 This is my attempt at building a pocket phone that is capable of keeping notes, blocking out time, and gathering thoughts.
 
+# Tickets:
+
+- [ ] **1. Project Setup**
+  - [ ] **1.1 Repository and Documentation**
+    - [ ] Add the project description to the README
+    - [ ] Add the architecture diagram to the README
+    - [ ] Document how the Pi, server, and phone app communicate
+    - [ ] Keep this checklist updated as features are completed
+  - [ ] **1.2 Development Environment**
+    - [x] Boot the Raspberry Pi
+    - [x] Connect to the Raspberry Pi over SSH
+    - [ ] Reflash the Pi with Raspberry Pi OS Lite
+    - [ ] Set up the Pi development environment
+    - [ ] Set up the server development environment
+- [ ] **2. Raspberry Pi Client**
+  - [ ] **2.1 Button Input**
+    - [x] Initialize the GPIO button with libgpiod
+    - [x] Detect one button press without repeating while held
+    - [x] Add debounce and edge detection
+    - [ ] Add a cleanup function for the GPIO resources
+    - [ ] Toggle between recording and stopped states in the main loop
+    - [ ] Print `RECORDING STARTED` and `RECORDING STOPPED` when toggled
+  - [ ] **2.2 Audio Recording**
+    - [ ] Record audio to a WAV file
+    - [ ] Save each recording with a unique timestamp or recording ID
+    - [ ] Record at 16 kHz, mono, 16-bit PCM for Whisper
+    - [ ] Stop recording cleanly so the WAV header is finalized
+    - [ ] Play back a test recording successfully
+  - [ ] **2.3 Upload Client**
+    - [ ] Send a recording to the server with `POST /audio`
+    - [ ] Include the recording ID with the upload
+    - [ ] Wait for the server's confirmation before deleting the local file
+    - [ ] Keep the local file if the upload fails
+    - [ ] Retry failed uploads without creating duplicate recordings
+  - [ ] **2.4 LVGL Interface**
+    - [ ] Display an idle screen
+    - [ ] Display a recording state
+    - [ ] Display an uploading state
+    - [ ] Display a saved state after server confirmation
+    - [ ] Display an error state when an upload fails
+    - [ ] Add the Slate wordmark as a splash or home-screen graphic
+- [ ] **3. Pi Hardware**
+  - [ ] **3.1 GPIO and Button**
+    - [ ] Solder the GPIO header onto the Pi Zero 2 W
+    - [ ] Connect the recording button to GPIO 17
+    - [ ] Test the physical button with the button-input module
+  - [ ] **3.2 Microphone**
+    - [ ] Identify the microphone model and pin labels
+    - [ ] Solder and connect the microphone
+    - [ ] Enable the required I2S audio configuration
+    - [ ] Confirm that the microphone appears with `arecord -l`
+    - [ ] Record and play back a clear voice test
+  - [ ] **3.3 Display**
+    - [ ] Buy the Waveshare 5-inch HDMI display
+    - [ ] Connect the display to the Pi
+    - [ ] Run the LVGL interface fullscreen on the display
+    - [ ] Test the display controls and layout
+- [ ] **4. Server**
+  - [ ] **4.1 Core API**
+    - [ ] Decide the server stack: Rust + Axum or Go + Gin
+    - [ ] Scaffold the server project
+    - [ ] Add a health-check endpoint
+    - [ ] Add `POST /audio` for receiving recordings
+    - [ ] Return a JSON receipt after a recording is saved
+  - [ ] **4.2 Storage**
+    - [ ] Save uploaded recordings to disk
+    - [ ] Give every recording a unique ID
+    - [ ] Store recording metadata in SQLite
+    - [ ] Track each recording's transcription status
+    - [ ] Prevent duplicate records when an upload is retried
+  - [ ] **4.3 Whisper Transcription**
+    - [ ] Build whisper.cpp on the server machine
+    - [ ] Download a Whisper model
+    - [ ] Transcribe the included sample audio successfully
+    - [ ] Run `whisper-cli` from the server after an upload
+    - [ ] Read and store the generated transcript
+    - [ ] Mark the recording as failed if transcription fails
+  - [ ] **4.4 Transcript API**
+    - [ ] Add an endpoint that lists recordings
+    - [ ] Add an endpoint that returns one recording's transcript
+    - [ ] Include the recording time and transcription status in API responses
+    - [ ] Test every endpoint with a real uploaded recording
+- [ ] **5. iPhone App**
+  - [ ] **5.1 Recordings**
+    - [ ] Scaffold the SwiftUI app
+    - [ ] Connect the app to the server
+    - [ ] Fetch the list of recordings
+    - [ ] Display each recording's date, time, and status
+  - [ ] **5.2 Transcripts**
+    - [ ] Open a recording from the list
+    - [ ] Display its transcript
+    - [ ] Handle recordings that are still being transcribed
+    - [ ] Handle failed transcriptions clearly
+  - [ ] **5.3 Calendar and Planning**
+    - [ ] Decide whether planning belongs in v1 or a later version
+    - [ ] Request Apple Calendar permission through EventKit
+    - [ ] Read upcoming calendar events
+    - [ ] Create a calendar event from a transcript or note
+    - [ ] Add time-blocking features
+- [ ] **6. End-to-End Testing**
+  - [ ] **6.1 Local Development Test**
+    - [ ] Record a test clip on the development computer
+    - [ ] Upload the test clip to the local server
+    - [ ] Confirm that the server saves the recording
+    - [ ] Confirm that Whisper produces a transcript
+    - [ ] View the transcript in the iPhone app
+  - [ ] **6.2 Real Pi Test**
+    - [ ] Press the physical button to start recording
+    - [ ] Press it again to stop recording
+    - [ ] Upload the recording from the Pi to the server
+    - [ ] Confirm that the Pi deletes its copy only after server confirmation
+    - [ ] View the finished transcript in the iPhone app
+  - [ ] **6.3 Failure Cases**
+    - [ ] Test what happens when the server is offline
+    - [ ] Test what happens when Wi-Fi disconnects during upload
+    - [ ] Test a duplicate upload using the same recording ID
+    - [ ] Test what happens when Whisper fails
+    - [ ] Confirm that no recording is deleted before the server has a copy
+- [ ] **7. Polish and Release**
+  - [ ] **7.1 Documentation**
+    - [ ] Finish the README setup instructions
+    - [ ] Document the server API
+    - [ ] Document the Pi wiring
+    - [ ] Add screenshots of the Pi interface and iPhone app
+    - [ ] Add the final architecture diagram
+  - [ ] **7.2 Demo**
+    - [ ] Record a complete end-to-end demonstration
+    - [ ] Show the button, recording, upload, transcription, and phone app in order
+    - [ ] Prepare a short project description for competitions or portfolio use
+    - [ ] Publish a Black Bar video about building Slate
+  - [ ] **7.3 Future Ideas**
+    - [ ] Offline transcription fallback on the Pi
+    - [ ] Search through old transcripts
+    - [ ] Automatic summaries of recordings
+    - [ ] Reminders extracted from transcripts
+    - [ ] A lighter Pi operating system after v1 works end to end
