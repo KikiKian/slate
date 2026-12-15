@@ -1,3 +1,5 @@
+use std::intrinsics::ptr_guaranteed_cmp;
+
 use whisper_rs::{FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters};
 
 fn load_wav_16k_mono(path: &str) -> Vec<f32> {
@@ -18,4 +20,9 @@ fn load_wav_16k_mono(path: &str) -> Vec<f32> {
     }
 
     return float_samples;
+}
+
+fn transcribe(float_samples: Vec<f32>) -> &str {
+    let str temp = "hello";
+    return temp;
 }
