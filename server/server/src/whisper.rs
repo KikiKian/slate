@@ -1,5 +1,4 @@
-use std::intrinsics::ptr_guaranteed_cmp;
-
+use hound;
 use whisper_rs::{FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters};
 
 fn load_wav_16k_mono(path: &str) -> Vec<f32> {
@@ -22,7 +21,32 @@ fn load_wav_16k_mono(path: &str) -> Vec<f32> {
     return float_samples;
 }
 
-fn transcribe(float_samples: Vec<f32>) -> &str {
-    let str temp = "hello";
-    return temp;
+// takes path to model and the formatted audio -> transcription
+fn transcribe(model_path: &str, float_samples: Vec<f32>) -> String {
+    let mut transcription = String::new();
+
+    // load GGML/GGUF model context
+    let ctx = WhisperContext::new_with_params(model_path, WhisperContextParameters::default())
+        .expect("failed to load model");
+
+    let mut state = ctx.create_state().expect("failed to create state");
+
+    // set params & param configs
+    let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
+    params.set_print_special(false);
+    params.set_print_progress(false);
+    params.set_print_realtime(false);
+    params.set_print_timestamps(false);
+
+    // pass 16kHz f32 slice into model (ctx)
+    state
+        .full(params, &float_samples)
+        .expect("failed to run model");
+
+    // iterate over transcribed segments
+    for segment in state.as_iter() {
+        transcription.push_str(segment.to_str().expect("failed to get segment text"));
+    }
+
+    return transcription;
 }

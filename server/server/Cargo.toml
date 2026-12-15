@@ -5,6 +5,8 @@ edition = "2024"
 
 [dependencies]
 axum = "0.8"
+hound = "3.5.1"
 serde = "1.0.230"
 tokio = { version = "1.54.1", features = ["full"] }
 uuid = "1.29.3"
+whisper-rs = "0.16.0"

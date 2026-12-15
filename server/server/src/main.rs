@@ -1,6 +1,5 @@
 use axum::{Router, body::Bytes, extract::DefaultBodyLimit, routing::get};
 use tokio::fs;
-
 pub mod whisper;
 
 #[tokio::main]
@@ -32,10 +31,4 @@ async fn fetch_audio(body: Bytes) -> &'static str {
     fs::write("recording.wav", &body).await.unwrap();
 
     return "WAV Saved!";
-}
-
-//outputs mutable string ( -> String)
-async fn whisper() -> String {
-    let temp = String::new();
-    return temp;
 }
