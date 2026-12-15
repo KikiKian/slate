@@ -1,12 +1,13 @@
-use axum::{Router, body::Bytes, extract::DefaultBodyLimit, routing::get};
+use axum::{Router, body::Bytes, extract::DefaultBodyLimit, routing::post};
 use tokio::fs;
+pub mod whisper;
 
 #[tokio::main]
 async fn main() {
     // create axum router
     let router1 = Router::new()
         .route("/", get(helper))
-        .route("/audio", get(fetch_audio))
+        .route("/audio", post(fetch_audio))
         .layer(DefaultBodyLimit::max(50 * 1024 * 1024));
 
     // define the ip  on the port listener (tcp)
