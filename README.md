@@ -1,5 +1,4 @@
-This is my attempt at building a pocket phone that is capable of keeping notes, blocking out time, and gathering thoughts.
-
+Slate is a pocket-sized device I’m building to capture notes and ideas, organize my thoughts, and help me plan my time. It’s meant to make remembering things easier without needing a full phone.
 # Tickets:
 
 - [ ] **1. Project Setup**
